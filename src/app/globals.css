@@ -31,3 +31,49 @@
     background-attachment: fixed;
   }
 }
+
+@keyframes heroTicker {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-hero-ticker {
+  display: flex;
+  width: max-content;
+  animation: heroTicker 24s linear infinite;
+}
+
+.animate-hero-ticker:hover {
+  animation-play-state: paused;
+}
+
+@keyframes pastelBorderShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-pastel-border {
+  animation: pastelBorderShift 3.5s ease infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-hero-ticker,
+  .animate-pastel-border {
+    animation: none;
+  }
+}

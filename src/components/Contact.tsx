@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { personalDetails } from "@/data/portfolioData";
-import { Mail, MapPin, Copy, CheckCheck, Linkedin, ExternalLink } from "lucide-react";
+import { Mail, MapPin, Copy, CheckCheck, Linkedin, Github, ExternalLink } from "lucide-react";
 import ThrownObject from "./ThrownObject";
 
 export default function Contact() {
@@ -94,10 +94,34 @@ export default function Contact() {
                 href={personalDetails.socialLinks.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Visit Omkar Kallekar LinkedIn profile"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-200 dark:border-white/10 text-xs font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors shrink-0"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
                 <span>View Profile</span>
+              </a>
+            </div>
+
+            {/* Divider */}
+            <hr className="border-gray-100 dark:border-white/10" />
+
+            {/* GitHub row */}
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+              <div className="flex items-center gap-3 flex-1 min-w-0">
+                <div className="p-2 rounded-lg bg-[#bdb2ff]/15 text-primary dark:text-[#bdb2ff] shrink-0">
+                  <Github className="w-4 h-4" />
+                </div>
+                <span className="text-sm text-gray-700 dark:text-gray-300">GitHub Profile</span>
+              </div>
+              <a
+                href={personalDetails.socialLinks.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit Omkar Kallekar GitHub repositories"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-200 dark:border-white/10 text-xs font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors shrink-0"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                <span>View Repositories</span>
               </a>
             </div>
 
