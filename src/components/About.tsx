@@ -101,16 +101,16 @@ export default function About() {
                 <div className="relative aspect-[4/5] rounded-xl overflow-hidden">
                   <Image
                     src="/images/profile-img.jpg"
-                    alt="Omkar Kallekar"
+                    alt="Omkar Kallekar, Software Engineer in Bengaluru specializing in React.js, TypeScript, and Node.js"
                     fill
                     sizes="(max-width: 768px) 100vw, 380px"
                     className="object-cover"
                   />
                 </div>
                 <div className="p-4 text-center">
-                  <h3 className="font-bold text-lg text-gray-900 dark:text-white">
+                  <p className="font-bold text-lg text-gray-900 dark:text-white">
                     {personalDetails.name}
-                  </h3>
+                  </p>
                   <p className="text-sm text-gray-500 dark:text-gray-400">
                     {personalDetails.role}
                   </p>
@@ -138,9 +138,9 @@ export default function About() {
                   className="p-4 rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-dark-card shadow-sm h-full"
                 >
                   <Code2 className="w-6 h-6 text-primary mb-2" />
-                  <h4 className="font-semibold text-sm text-gray-900 dark:text-white">Core Stack</h4>
+                  <h3 className="font-semibold text-sm text-gray-900 dark:text-white">Core Stack</h3>
                   <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">
-                    React, TypeScript, Node.js, Tailwind CSS
+                    React.js, TypeScript, JavaScript, Node.js, Express.js
                   </p>
                 </motion.div>
               </div>
@@ -153,9 +153,9 @@ export default function About() {
                   className="p-4 rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-dark-card shadow-sm h-full"
                 >
                   <GraduationCap className="w-6 h-6 text-primary mb-2" />
-                  <h4 className="font-semibold text-sm text-gray-900 dark:text-white">Education</h4>
+                  <h3 className="font-semibold text-sm text-gray-900 dark:text-white">Experience &amp; Education</h3>
                   <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">
-                    B.E. Computer Science &amp; Engineering (2021–2024)
+                    2 Years Dev Experience • B.E. CSE (2021–2024)
                   </p>
                 </motion.div>
               </div>
@@ -168,9 +168,9 @@ export default function About() {
                   className="p-4 rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-dark-card shadow-sm h-full"
                 >
                   <Layers className="w-6 h-6 text-primary mb-2" />
-                  <h4 className="font-semibold text-sm text-gray-900 dark:text-white">Target Roles</h4>
+                  <h3 className="font-semibold text-sm text-gray-900 dark:text-white">Target Roles</h3>
                   <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">
-                    Full-Stack &amp; Frontend at Product Startups
+                    React, Frontend &amp; Full-Stack Roles (Bengaluru / Remote)
                   </p>
                 </motion.div>
               </div>
@@ -210,16 +210,16 @@ export default function About() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2">
+              <ul className="flex flex-wrap items-center gap-2">
                 {skillsData.primary.map((tech) => (
-                  <span
+                  <li
                     key={tech}
                     className="px-3 py-1 text-xs font-semibold rounded-full bg-[#bdb2ff]/20 dark:bg-[#bdb2ff]/15 text-primary dark:text-[#bdb2ff] border border-[#bdb2ff]/40 shadow-sm"
                   >
                     {tech}
-                  </span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           </div>
         </ThrownObject>
@@ -246,16 +246,16 @@ export default function About() {
                     DOMAIN 01
                   </span>
                 </div>
-                <div className="flex flex-wrap gap-2">
+                <ul className="flex flex-wrap gap-2">
                   {skillsData.frontend.map((skill) => (
-                    <span
+                    <li
                       key={skill}
                       className="px-3 py-1 text-xs rounded-full bg-[#bdb2ff]/15 text-[#5c4ec8] dark:text-[#bdb2ff] font-medium border border-[#bdb2ff]/30 hover:border-[#bdb2ff] hover:scale-105 transition-all"
                     >
                       {skill}
-                    </span>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
             </motion.div>
           </ThrownObject>
@@ -280,16 +280,16 @@ export default function About() {
                     DOMAIN 02
                   </span>
                 </div>
-                <div className="flex flex-wrap gap-2">
+                <ul className="flex flex-wrap gap-2">
                   {skillsData.backend.map((skill) => (
-                    <span
+                    <li
                       key={skill}
                       className="px-3 py-1 text-xs rounded-full bg-[#9bf6ff]/15 text-[#0f766e] dark:text-[#9bf6ff] font-medium border border-[#9bf6ff]/30 hover:border-[#9bf6ff] hover:scale-105 transition-all"
                     >
                       {skill}
-                    </span>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
             </motion.div>
           </ThrownObject>
@@ -314,16 +314,16 @@ export default function About() {
                     DOMAIN 03
                   </span>
                 </div>
-                <div className="flex flex-wrap gap-2">
+                <ul className="flex flex-wrap gap-2">
                   {skillsData.cloud.map((skill) => (
-                    <span
+                    <li
                       key={skill}
                       className="px-3 py-1 text-xs rounded-full bg-[#caffbf]/25 text-[#166534] dark:text-[#caffbf] font-medium border border-[#caffbf]/35 hover:border-[#caffbf] hover:scale-105 transition-all"
                     >
                       {skill}
-                    </span>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
             </motion.div>
           </ThrownObject>
@@ -348,16 +348,16 @@ export default function About() {
                     DOMAIN 04
                   </span>
                 </div>
-                <div className="flex flex-wrap gap-2">
+                <ul className="flex flex-wrap gap-2">
                   {skillsData.databasesAndTools.map((skill) => (
-                    <span
+                    <li
                       key={skill}
                       className="px-3 py-1 text-xs rounded-full bg-[#ffd6a5]/25 text-[#9a3412] dark:text-[#ffd6a5] font-medium border border-[#ffd6a5]/35 hover:border-[#ffd6a5] hover:scale-105 transition-all"
                     >
                       {skill}
-                    </span>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
             </motion.div>
           </ThrownObject>

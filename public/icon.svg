@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="omkarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7064e6" />
+      <stop offset="100%" stop-color="#bdb2ff" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#121124" />
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="url(#omkarGrad)" stroke-width="2.5" stroke-opacity="0.7" />
+  <circle cx="29" cy="33" r="13" fill="none" stroke="#fffffc" stroke-width="5.5" />
+  <circle cx="49" cy="43" r="4" fill="url(#omkarGrad)" />
+</svg>
+

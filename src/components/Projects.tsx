@@ -4,10 +4,11 @@ import { projectsData, personalDetails } from "@/data/portfolioData";
 import ProjectCard from "./ProjectCard";
 import { Github } from "lucide-react";
 import ThrownObject from "./ThrownObject";
+import { motion } from "framer-motion";
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto scroll-mt-16 overflow-hidden">
+    <section id="projects" className="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto scroll-mt-16">
       <ThrownObject direction="top-left">
         <div className="text-center mb-14">
           <span className="text-xs uppercase tracking-widest font-bold text-primary dark:text-[#bdb2ff]">
@@ -22,17 +23,22 @@ export default function Projects() {
         </div>
       </ThrownObject>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 py-2">
         {projectsData.map((project, idx) => (
-          <ThrownObject
+          <motion.div
             key={project.id}
-            direction={idx % 2 === 0 ? "left" : "right"}
-            distance={340}
-            rotation={16}
-            delay={idx * 0.12}
+            initial={{ opacity: 0, y: 28, filter: "blur(6px)" }}
+            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{
+              duration: 0.55,
+              ease: [0.22, 1, 0.36, 1],
+              delay: idx * 0.1,
+            }}
+            className="h-full"
           >
             <ProjectCard project={project} index={idx} />
-          </ThrownObject>
+          </motion.div>
         ))}
       </div>
 

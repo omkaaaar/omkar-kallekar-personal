@@ -26,16 +26,16 @@ if (typeof window !== "undefined") {
 }
 
 const TECH_MARQUEE = [
-  { name: "React 19", role: "UI Architecture", color: "#9bf6ff" },
-  { name: "Next.js 15", role: "App Router & SSR", color: "#bdb2ff" },
-  { name: "TypeScript 5", role: "Type-Safe Systems", color: "#a0c4ff" },
-  { name: "Node.js", role: "Microservices", color: "#caffbf" },
+  { name: "React.js", role: "Frontend UI Architecture", color: "#9bf6ff" },
+  { name: "TypeScript", role: "Type-Safe Systems", color: "#a0c4ff" },
+  { name: "JavaScript", role: "ES6+ Web Engineering", color: "#fdffb6" },
+  { name: "Node.js", role: "Backend Runtime", color: "#caffbf" },
+  { name: "Express.js", role: "REST APIs & Gateways", color: "#bdb2ff" },
+  { name: "Tailwind CSS", role: "Responsive UI Systems", color: "#9bf6ff" },
+  { name: "MongoDB", role: "NoSQL Document Stores", color: "#ffadad" },
+  { name: "MySQL", role: "Relational Databases", color: "#fed9b7" },
   { name: "GCP Cloud Run", role: "Serverless Containers", color: "#ffd6a5" },
-  { name: "Tailwind CSS", role: "Atomic Design Tokens", color: "#9bf6ff" },
-  { name: "PostgreSQL", role: "Relational Modeling", color: "#fed9b7" },
-  // { name: "Docker", role: "Containerization", color: "#a0c4ff" },
-  { name: "GSAP & Motion", role: "60fps Fluid Motion", color: "#ffc6ff" },
-  { name: "Firestore (NoSQL)", role: "Realtime Data Stores", color: "#ffadad" },
+  { name: "Next.js", role: "SSR & App Router", color: "#ffc6ff" },
 ];
 
 export default function Hero() {
@@ -189,8 +189,19 @@ export default function Hero() {
           {/* Value Pitch Description */}
           <ThrownObject direction="right" distance={250} rotation={10} delay={0.18}>
             <p className="mt-6 text-base sm:text-lg text-slate-600 dark:text-gray-300 max-w-2xl leading-relaxed">
-              Hi, I&apos;m <strong className="text-slate-900 dark:text-white font-bold">{personalDetails.name}</strong>. I build web applications and cloud services with{" "}
-              <span className="font-semibold text-primary dark:text-[#bdb2ff]">React 19, TypeScript, and Node.js microservices</span> currently engineering internal product platforms at <span className="font-semibold text-primary dark:text-[#bdb2ff]">Accenture</span> &amp;{" "} building <span className="font-semibold text-primary dark:text-[#bdb2ff]"><a href="https://www.algronode.com" target="_blank">AlgoNode.</a></span>
+              Hi, I&apos;m <strong className="text-slate-900 dark:text-white font-bold">{personalDetails.name}</strong>, a software developer in{" "}
+              <strong className="text-slate-900 dark:text-white font-semibold">Bengaluru, India</strong> with 2 years of experience building scalable web applications with{" "}
+              <span className="font-semibold text-primary dark:text-[#bdb2ff]">React.js, TypeScript, JavaScript, Node.js, and Express.js</span>. Currently engineering enterprise platforms at{" "}
+              <span className="font-semibold text-primary dark:text-[#bdb2ff]">Accenture</span> &amp; building{" "}
+              <a
+                href="https://algo-node.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-primary dark:text-[#bdb2ff] hover:underline"
+              >
+                AlgoNode
+              </a>
+              .
             </p>
           </ThrownObject>
 
@@ -244,7 +255,7 @@ export default function Hero() {
                 <div className="relative w-16 h-16 rounded-2xl overflow-hidden border-2 border-primary/40 shadow-md shrink-0">
                   <Image
                     src="/images/profile-img.jpg"
-                    alt={personalDetails.name}
+                    alt="Omkar Kallekar — React.js, TypeScript and Full-Stack Software Engineer in Bengaluru"
                     fill
                     sizes="64px"
                     className="object-cover"
@@ -252,14 +263,14 @@ export default function Hero() {
                   />
                 </div>
                 <div>
-                  <h3 className="text-lg font-black text-slate-900 dark:text-white">
+                  <p className="text-lg font-black text-slate-900 dark:text-white">
                     {personalDetails.name}
-                  </h3>
+                  </p>
                   <p className="text-xs text-primary dark:text-[#bdb2ff] font-semibold">
                     Associate Software Engineer @ Accenture
                   </p>
                   <span className="text-[11px] text-gray-500 dark:text-gray-400 font-mono block mt-0.5">
-                    📍 Goa / Bangalore, India
+                    📍 Bengaluru, India
                   </span>
                 </div>
               </div>
@@ -268,11 +279,11 @@ export default function Hero() {
               <div className="space-y-3 font-mono text-xs">
                 <div className="p-3 rounded-2xl bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-white/5 flex items-center justify-between">
                   <span className="text-slate-500 dark:text-gray-400 flex items-center gap-1.5">
-                    <span className="text-amber-500">⚡</span>
+                    <span className="text-amber-500" aria-hidden="true">⚡</span>
                     <span>Core Stack</span>
                   </span>
                   <span className="font-bold text-slate-800 dark:text-gray-200">
-                    Next.js 15 • React 19 • Node
+                    React.js • TypeScript • Node.js
                   </span>
                 </div>
 
@@ -346,26 +357,12 @@ export default function Hero() {
               </span>
             </div>
 
-            <style>{`
-              @keyframes heroTicker {
-                0% { transform: translateX(0%); }
-                100% { transform: translateX(-50%); }
-              }
-              .animate-hero-ticker {
-                display: flex;
-                width: max-content;
-                animation: heroTicker 24s linear infinite;
-              }
-              .animate-hero-ticker:hover {
-                animation-play-state: paused;
-              }
-            `}</style>
-
             <div className="overflow-hidden py-1 relative [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
               <div className="animate-hero-ticker gap-3">
                 {TECH_MARQUEE.concat(TECH_MARQUEE).map((tech, i) => (
                   <div
                     key={i}
+                    aria-hidden={i >= TECH_MARQUEE.length ? true : undefined}
                     className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/90 dark:bg-[#1c1936]/80 backdrop-blur-md border border-gray-200/70 dark:border-white/10 shadow-xs hover:border-primary transition-all whitespace-nowrap group shrink-0"
                   >
                     <span

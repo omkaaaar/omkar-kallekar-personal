@@ -13,10 +13,10 @@ if (typeof window !== "undefined") {
 }
 
 function ExperienceCardItem({ item, index }: { item: ExperienceItem; index: number }) {
-  const cardRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLElement>(null);
   const iconRef = useRef<HTMLSpanElement>(null);
 
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+  const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
     if (!cardRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
     const relX = (e.clientX - rect.left) / rect.width - 0.5;
@@ -72,7 +72,7 @@ function ExperienceCardItem({ item, index }: { item: ExperienceItem; index: numb
   ];
 
   return (
-    <div
+    <article
       ref={cardRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
@@ -118,7 +118,7 @@ function ExperienceCardItem({ item, index }: { item: ExperienceItem; index: numb
           </li>
         ))}
       </ul>
-    </div>
+    </article>
   );
 }
 
