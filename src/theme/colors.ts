@@ -34,9 +34,9 @@ export const colors = {
 
   // Light Theme Surfaces
   light: {
-    canvas: "#fffffc",  // Warm soft cream canvas from palette
-    card: "#ffffff",    // Card surface
-    border: "rgba(189, 178, 255, 0.28)", // Pastel periwinkle border
+    canvas: "#f8f7ff",  // Soft cool-lavender paper canvas for crisp card separation
+    card: "#ffffff",    // Pure elevated card surface
+    border: "rgba(189, 178, 255, 0.38)", // Pastel periwinkle border
   },
 } as const;
 

@@ -36,3 +36,6 @@ next-env.d.ts
 # local analysis docs (contain absolute Windows paths)
 PROJECT_ANALYSIS.md
 NEXTJS_ARCHITECTURE_ANALYSIS.md
+.env
+.agent
+.agents

@@ -181,10 +181,10 @@ export const projectsData: ProjectItem[] = [
     role: "Frontend Designer & Developer",
     liveUrl: "https://sushi-site-nu.vercel.app/",
     repoUrl: "https://github.com/omkaaaar/sushi",
-    image: "/images/work-3.png",
+    image: "/images/work-1.png",
     highlights: [
-      "Engineered mobile-first responsive layouts with CSS Grid & Flexbox ensuring seamless cross-device compatibility.",
-      "Implemented smooth navigation transitions, interactive menu hover animations, and clean semantic architecture with vanilla JavaScript.",
+      "Engineered mobile-first responsive layouts with CSS Grid and Flexbox adapting cleanly across mobile, tablet, and desktop viewports.",
+      "Implemented smooth navigation transitions, interactive menu hover animations, and semantic HTML5 structure with vanilla JavaScript.",
     ],
   },
 ];

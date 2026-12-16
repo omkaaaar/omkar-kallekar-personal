@@ -1,36 +1,38 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { personalDetails } from "@/data/portfolioData";
+import { copyToClipboard } from "@/lib/clipboard";
 import { Mail, MapPin, Copy, CheckCheck, Linkedin, Github, ExternalLink } from "lucide-react";
 import ThrownObject from "./ThrownObject";
 
 export default function Contact() {
-  const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(personalDetails.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
-    } catch {
-      // Fallback: silently fail the mailto link below still works
-    }
+    const ok = await copyToClipboard(personalDetails.email);
+    setCopyStatus(ok ? "copied" : "failed");
+    if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = window.setTimeout(() => setCopyStatus("idle"), 2500);
   };
 
   return (
     <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto scroll-mt-16 overflow-hidden">
       <ThrownObject direction="top-left">
         <div className="text-center mb-14">
-          <span className="text-xs uppercase tracking-widest font-bold text-primary dark:text-[#bdb2ff]">
-            Get In Touch
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white mt-1">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white tracking-tight [text-wrap:balance]">
             Let&apos;s Connect
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-gray-600 dark:text-gray-300 max-w-lg mx-auto">
-            Currently open to full-stack and React/frontend engineering opportunities at product
-            companies and remote startups.
+          <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-gray-300 max-w-lg mx-auto">
+            Open to React.js, frontend, and full-stack software engineering roles at product
+            companies and remote teams.
           </p>
         </div>
       </ThrownObject>
@@ -38,7 +40,7 @@ export default function Contact() {
       <div className="flex flex-col items-center gap-6 max-w-xl mx-auto">
         {/* Card - Thrown from right */}
         <ThrownObject direction="right" distance={350} rotation={14} className="w-full">
-          <div className="w-full p-8 rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-dark-card shadow-sm space-y-6">
+          <div className="w-full p-6 sm:p-8 rounded-2xl border border-[#bdb2ff]/35 dark:border-white/10 bg-white dark:bg-dark-card shadow-[0_10px_30px_-10px_rgba(112,100,230,0.10)] hover:border-[#7064e6]/55 dark:hover:border-[#bdb2ff]/50 transition-colors space-y-6">
             {/* Email row */}
             <div className="flex flex-col sm:flex-row sm:items-center gap-3">
               <div className="flex items-center gap-3 flex-1 min-w-0">
@@ -49,21 +51,25 @@ export default function Contact() {
                   {personalDetails.email}
                 </span>
               </div>
-              <div className="flex gap-2 shrink-0">
+              <div className="flex flex-wrap gap-2 w-full sm:w-auto shrink-0">
                 {/* Copy button */}
                 <button
+                  type="button"
                   onClick={copyEmail}
+                  aria-live="polite"
                   aria-label="Copy email address"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-200 dark:border-white/10 text-xs font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors"
+                  className="flex-1 sm:flex-initial min-h-[44px] sm:min-h-[34px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 sm:py-1.5 rounded-lg border border-gray-200 dark:border-white/10 text-xs font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors"
                 >
-                  {copied ? (
+                  {copyStatus === "copied" ? (
                     <>
-                      <CheckCheck className="w-3.5 h-3.5 text-emerald-500" />
-                      <span className="text-emerald-500">Copied!</span>
+                      <CheckCheck className="w-3.5 h-3.5 text-emerald-500" aria-hidden="true" />
+                      <span className="text-emerald-700 dark:text-emerald-400">Copied</span>
                     </>
+                  ) : copyStatus === "failed" ? (
+                    <span className="text-amber-600 dark:text-amber-400">Use Email Me</span>
                   ) : (
                     <>
-                      <Copy className="w-3.5 h-3.5" />
+                      <Copy className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>Copy</span>
                     </>
                   )}
@@ -71,16 +77,16 @@ export default function Contact() {
                 {/* mailto link */}
                 <a
                   href={`mailto:${personalDetails.email}`}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary hover:bg-primary-hover text-white text-xs font-medium transition-colors"
+                  className="flex-1 sm:flex-initial min-h-[44px] sm:min-h-[34px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 sm:py-1.5 rounded-lg bg-primary hover:bg-primary-hover text-white text-xs font-medium transition-colors"
                 >
-                  <Mail className="w-3.5 h-3.5" />
+                  <Mail className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Email Me</span>
                 </a>
               </div>
             </div>
 
             {/* Divider */}
-            <hr className="border-gray-100 dark:border-white/10" />
+            <hr className="border-slate-200/80 dark:border-white/10" />
 
             {/* LinkedIn row */}
             <div className="flex flex-col sm:flex-row sm:items-center gap-3">
@@ -95,15 +101,15 @@ export default function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Visit Omkar Kallekar LinkedIn profile"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-200 dark:border-white/10 text-xs font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors shrink-0"
+                className="w-full sm:w-auto min-h-[44px] sm:min-h-[34px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 sm:py-1.5 rounded-lg border border-gray-200 dark:border-white/10 text-xs font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors shrink-0"
               >
-                <ExternalLink className="w-3.5 h-3.5" />
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>View Profile</span>
               </a>
             </div>
 
             {/* Divider */}
-            <hr className="border-gray-100 dark:border-white/10" />
+            <hr className="border-slate-200/80 dark:border-white/10" />
 
             {/* GitHub row */}
             <div className="flex flex-col sm:flex-row sm:items-center gap-3">
@@ -118,15 +124,15 @@ export default function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Visit Omkar Kallekar GitHub repositories"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-200 dark:border-white/10 text-xs font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors shrink-0"
+                className="w-full sm:w-auto min-h-[44px] sm:min-h-[34px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 sm:py-1.5 rounded-lg border border-gray-200 dark:border-white/10 text-xs font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors shrink-0"
               >
-                <ExternalLink className="w-3.5 h-3.5" />
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>View Repositories</span>
               </a>
             </div>
 
             {/* Divider */}
-            <hr className="border-gray-100 dark:border-white/10" />
+            <hr className="border-slate-200/80 dark:border-white/10" />
 
             {/* Location */}
             <div className="flex items-center gap-3 text-sm text-gray-500 dark:text-gray-400">
@@ -138,9 +144,9 @@ export default function Contact() {
           </div>
         </ThrownObject>
 
-        <p className="text-xs text-gray-400 dark:text-gray-500 text-center">
-          Feel free to reach out via email or LinkedIn to discuss engineering roles, system design,
-          or collaborations.
+        <p className="text-xs text-slate-600 dark:text-gray-400 text-center">
+          Reach out by email or LinkedIn for engineering roles, technical interviews, or project
+          collaborations.
         </p>
       </div>
     </section>
