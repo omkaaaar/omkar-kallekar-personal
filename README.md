@@ -58,7 +58,7 @@ src/
 └── data/
     └── portfolioData.ts  # ← Edit this file to update all content
 public/
-└── images/               # Static assets and resume PDF
+└── images/               # Static assets and resume
 ```
 
 ---

@@ -88,23 +88,36 @@ export default function Navbar() {
   }, [isOpen, statusModalOpen]);
 
   return (
-    <nav className="fixed top-0 left-0 w-full z-50 px-5 lg:px-8 xl:px-[8%] py-4 flex items-center justify-between pointer-events-none bg-transparent">
+    <nav
+      aria-label="Primary navigation"
+      className="fixed top-0 left-0 w-full z-50 px-4 sm:px-5 lg:px-8 xl:px-[8%] pt-[max(1rem,env(safe-area-inset-top))] pb-4 flex items-center justify-between pointer-events-none bg-transparent"
+    >
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:pointer-events-auto focus:px-4 focus:py-2 focus:rounded-full focus:bg-primary focus:text-white focus:text-xs focus:font-bold focus:shadow-lg"
+      >
+        Skip to content
+      </a>
       {/* ======================================================== */}
       {/* 1. Left: Logo with Pulsing Availability Beacon           */}
       {/* ======================================================== */}
       <div ref={statusPopoverRef} className="pointer-events-auto relative">
         <button
+          type="button"
           onClick={() => setStatusModalOpen(!statusModalOpen)}
-          aria-label="View availability and quick recruiter details"
-          className="flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-white/80 dark:bg-[#1c1936]/80 backdrop-blur-md border border-gray-200/70 dark:border-white/10 hover:border-emerald-500/50 shadow-sm transition-all group"
-          title="Click to view availability status"
+          aria-expanded={statusModalOpen}
+          aria-haspopup="dialog"
+          aria-controls="availability-popover"
+          aria-label="Open availability and contact summary"
+          className="flex items-center gap-2.5 px-3 py-1.5 min-h-[42px] sm:min-h-[38px] rounded-full bg-white/90 dark:bg-[#1c1936]/80 backdrop-blur-md border border-[#bdb2ff]/40 dark:border-white/10 hover:border-emerald-600/50 shadow-[0_4px_14px_-4px_rgba(112,100,230,0.12)] transition-all group"
+          title="View availability and contact summary"
         >
           <span className="text-base sm:text-lg font-extrabold tracking-tight text-gray-900 dark:text-white">
             omkar<span className="text-primary font-black">.</span>
           </span>
           <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span className="relative flex h-2 w-2" aria-hidden="true">
+              <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
             </span>
             <span className="hidden sm:inline">Open to Work</span>
@@ -115,28 +128,33 @@ export default function Navbar() {
         <AnimatePresence>
           {statusModalOpen && (
             <motion.div
+              id="availability-popover"
+              role="dialog"
+              aria-label="Availability and recruiter contact details"
               initial={{ opacity: 0, y: 8, scale: 0.95 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 6, scale: 0.95 }}
               transition={{ duration: 0.18 }}
-              className="absolute top-12 left-0 w-72 p-4 rounded-2xl bg-white/95 dark:bg-[#1c1936]/95 backdrop-blur-xl border border-emerald-500/30 shadow-2xl z-50 text-left"
+              className="absolute top-12 left-0 w-72 max-w-[calc(100vw-2.5rem)] p-4 rounded-2xl bg-white/95 dark:bg-[#1c1936]/95 backdrop-blur-xl border border-emerald-500/30 shadow-2xl z-50 text-left"
             >
-              <div className="flex items-center justify-between pb-2 border-b border-gray-200/60 dark:border-white/10">
-                <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                  Available for Hire
+              <div className="flex items-center justify-between pb-2 border-b border-[#bdb2ff]/25 dark:border-white/10">
+                <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+                  Open to Work
                 </span>
                 <button
+                  type="button"
                   onClick={() => setStatusModalOpen(false)}
-                  className="text-gray-400 hover:text-gray-700 dark:hover:text-white text-xs font-bold p-1"
+                  aria-label="Close availability popover"
+                  className="text-gray-500 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white text-xs font-bold min-w-[36px] min-h-[36px] sm:min-w-[28px] sm:min-h-[28px] flex items-center justify-center rounded-lg hover:bg-gray-100 dark:hover:bg-white/10 transition-colors"
                 >
                   ✕
                 </button>
               </div>
 
-              <p className="text-xs text-gray-600 dark:text-gray-300 mt-2.5 leading-relaxed">
-                Open to <strong className="text-gray-900 dark:text-white">Full-Stack</strong> &amp;{" "}
-                <strong className="text-gray-900 dark:text-white">React/Frontend</strong> roles at product companies and remote startups.
+              <p className="text-xs text-slate-600 dark:text-gray-300 mt-2.5 leading-relaxed">
+                Open to <strong className="text-slate-900 dark:text-white">React.js, Frontend</strong> &amp;{" "}
+                <strong className="text-slate-900 dark:text-white">Full-Stack</strong> roles at product companies and remote teams.
               </p>
 
               <div className="mt-3 space-y-1.5 text-[11px] text-gray-500 dark:text-gray-400 font-mono">
@@ -156,10 +174,10 @@ export default function Navbar() {
               </div>
 
               <div className="mt-3.5 pt-2.5 border-t border-gray-200/60 dark:border-white/10 flex items-center justify-between">
-                <span className="text-[10px] text-gray-400 font-mono">Replies &lt; 2 hours</span>
+                <span className="text-[10px] text-slate-600 dark:text-gray-400 font-mono">Fastest via email</span>
                 <a
                   href={`mailto:${personalDetails.email}`}
-                  className="px-2.5 py-1 rounded-full bg-primary hover:bg-primary-hover text-white text-[11px] font-semibold transition-colors"
+                  className="inline-flex items-center justify-center px-3.5 py-2 sm:py-1.5 rounded-full bg-primary hover:bg-primary-hover text-white text-xs sm:text-[11px] font-semibold transition-colors"
                 >
                   Email Me
                 </a>
@@ -173,7 +191,7 @@ export default function Navbar() {
       {/* 2. Center: Floating Capsule with Sliding Active Pill     */}
       {/* ======================================================== */}
       <div className="pointer-events-auto relative hidden md:block">
-        <ul className="relative flex items-center gap-1 shadow-md bg-white/80 dark:bg-[#1c1936]/80 border border-gray-200/70 dark:border-white/15 text-sm font-semibold text-gray-700 dark:text-gray-200 backdrop-blur-xl rounded-full px-3 py-1.5 overflow-hidden transition-all">
+        <ul className="relative flex items-center gap-1 shadow-[0_8px_24px_-6px_rgba(112,100,230,0.14)] bg-white/90 dark:bg-[#1c1936]/80 border border-[#bdb2ff]/40 dark:border-white/15 text-sm font-semibold text-slate-700 dark:text-gray-200 backdrop-blur-xl rounded-full px-3 py-1.5 overflow-hidden transition-all">
           {NAV_LINKS.map((link) => {
             const isActive = activeSection === link.id;
             return (
@@ -181,17 +199,16 @@ export default function Navbar() {
                 <Link
                   href={`#${link.id}`}
                   onClick={() => setActiveSection(link.id)}
-                  className={`relative px-4 py-1.5 rounded-full transition-colors inline-block ${
-                    isActive
-                      ? "text-primary dark:text-white font-bold"
-                      : "text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-[#bdb2ff]"
-                  }`}
+                  className={`relative px-4 py-1.5 rounded-full transition-colors inline-block ${isActive
+                    ? "text-[#5c4ec8] dark:text-white font-bold"
+                    : "text-slate-600 dark:text-gray-300 hover:text-[#5c4ec8] dark:hover:text-[#bdb2ff]"
+                    }`}
                 >
                   {link.label}
                   {isActive && (
                     <motion.div
                       layoutId="navbar-active-pill"
-                      className="absolute inset-0 rounded-full bg-gradient-to-r from-[#bdb2ff]/25 to-[#9bf6ff]/25 border border-[#bdb2ff]/40 -z-10 shadow-sm"
+                      className="absolute inset-0 rounded-full bg-gradient-to-r from-[#bdb2ff]/30 to-[#9bf6ff]/30 border border-[#7064e6]/30 dark:border-[#bdb2ff]/40 -z-10 shadow-xs"
                       transition={{ type: "spring", stiffness: 380, damping: 28 }}
                     />
                   )}
@@ -216,9 +233,10 @@ export default function Navbar() {
       <div className="pointer-events-auto flex items-center gap-2 sm:gap-3">
         {/* Dark Mode Switch */}
         <button
+          type="button"
           onClick={toggleTheme}
           aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-          className="p-2 rounded-full border border-gray-300/80 dark:border-gray-700 bg-white/80 dark:bg-[#1c1936]/80 backdrop-blur-md hover:border-primary dark:hover:border-[#bdb2ff] text-gray-700 dark:text-gray-200 transition-all shadow-sm relative overflow-hidden"
+          className="min-w-[44px] min-h-[44px] sm:min-w-[38px] sm:min-h-[38px] flex items-center justify-center p-2 rounded-full border border-[#bdb2ff]/40 dark:border-white/15 bg-white/90 dark:bg-[#1c1936]/80 backdrop-blur-md hover:border-primary dark:hover:border-[#bdb2ff] text-slate-700 dark:text-gray-200 transition-all shadow-[0_4px_14px_-4px_rgba(112,100,230,0.12)] relative overflow-hidden"
         >
           {mounted ? (
             <AnimatePresence mode="wait" initial={false}>
@@ -252,16 +270,20 @@ export default function Navbar() {
         <a
           href={personalDetails.resumeUrl}
           download
-          className="hidden sm:inline-flex items-center gap-2 px-5 py-2 text-xs md:text-sm font-medium border border-gray-300/80 dark:border-gray-700 rounded-full hover:border-primary hover:text-primary dark:hover:border-[#bdb2ff] dark:hover:text-[#bdb2ff] transition-all text-gray-700 dark:text-gray-200 bg-white/80 dark:bg-[#1c1936]/80 backdrop-blur-md shadow-sm"
+          aria-label="Download Omkar Kallekar resume"
+          className="hidden sm:inline-flex items-center gap-2 px-5 py-2 text-xs md:text-sm font-semibold border border-[#bdb2ff]/40 dark:border-white/15 rounded-full hover:border-primary hover:text-primary dark:hover:border-[#bdb2ff] dark:hover:text-[#bdb2ff] transition-all text-slate-700 dark:text-gray-200 bg-white/90 dark:bg-[#1c1936]/80 backdrop-blur-md shadow-[0_4px_14px_-4px_rgba(112,100,230,0.12)]"
         >
           <span>Resume</span>
-          <Download className="w-4 h-4" />
+          <Download className="w-4 h-4" aria-hidden="true" />
         </a>
 
         <button
+          type="button"
           onClick={() => setIsOpen(!isOpen)}
+          aria-expanded={isOpen}
+          aria-controls="mobile-nav-drawer"
           aria-label="Toggle navigation menu"
-          className="md:hidden p-2 rounded-full border border-gray-300/80 dark:border-gray-700 bg-white/80 dark:bg-[#1c1936]/80 backdrop-blur-md text-gray-700 dark:text-gray-200 hover:border-primary dark:hover:border-[#bdb2ff] transition-colors shadow-sm"
+          className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center p-2 rounded-full border border-[#bdb2ff]/40 dark:border-white/15 bg-white/90 dark:bg-[#1c1936]/80 backdrop-blur-md text-slate-700 dark:text-gray-200 hover:border-primary dark:hover:border-[#bdb2ff] transition-colors shadow-[0_4px_14px_-4px_rgba(112,100,230,0.12)]"
         >
           {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
@@ -271,9 +293,15 @@ export default function Navbar() {
       {/* 4. Mobile Drawer                                         */}
       {/* ======================================================== */}
       <div
-        className={`pointer-events-auto fixed top-0 right-0 h-screen w-72 bg-white/95 dark:bg-[#121124]/95 backdrop-blur-2xl p-8 shadow-2xl z-50 transform transition-transform duration-300 md:hidden border-l border-gray-200 dark:border-white/10 flex flex-col justify-between ${
-          isOpen ? "translate-x-0" : "translate-x-full"
-        }`}
+        id="mobile-nav-drawer"
+        role="dialog"
+        aria-label="Mobile navigation menu"
+        aria-modal={isOpen ? true : undefined}
+        aria-hidden={!isOpen}
+        className={`fixed top-0 right-0 h-dvh w-72 max-w-[85vw] bg-white/95 dark:bg-[#121124]/95 backdrop-blur-2xl px-7 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(2rem,env(safe-area-inset-bottom))] shadow-2xl z-50 transform transition-all duration-300 md:hidden border-l border-gray-200 dark:border-white/10 flex flex-col justify-between overflow-y-auto ${isOpen
+          ? "translate-x-0 visible pointer-events-auto"
+          : "translate-x-full invisible pointer-events-none"
+          }`}
       >
         <div>
           <div className="flex items-center justify-between mb-8 pb-4 border-b border-gray-200 dark:border-white/10">
@@ -281,15 +309,16 @@ export default function Navbar() {
               omkar<span className="text-primary font-black">.</span>
             </span>
             <button
+              type="button"
               onClick={() => setIsOpen(false)}
-              aria-label="Close menu"
-              className="p-1 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10"
+              aria-label="Close navigation menu"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
-          <ul className="flex flex-col gap-4 text-base font-medium">
+          <ul className="flex flex-col gap-2 text-base font-medium">
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.id;
               return (
@@ -300,11 +329,10 @@ export default function Navbar() {
                       setActiveSection(link.id);
                       setIsOpen(false);
                     }}
-                    className={`block px-4 py-2 rounded-xl transition-all ${
-                      isActive
-                        ? "bg-[#bdb2ff]/20 text-primary dark:text-[#bdb2ff] font-bold"
-                        : "text-gray-800 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-white/5"
-                    }`}
+                    className={`flex items-center min-h-[44px] px-4 py-2.5 rounded-xl transition-all ${isActive
+                      ? "bg-[#bdb2ff]/20 text-primary dark:text-[#bdb2ff] font-bold"
+                      : "text-gray-800 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-white/5"
+                      }`}
                   >
                     {link.label}
                   </Link>
@@ -318,9 +346,10 @@ export default function Navbar() {
           <div className="flex items-center justify-between">
             <span className="text-xs text-gray-600 dark:text-gray-400 font-medium">Theme Mode</span>
             <button
+              type="button"
               onClick={toggleTheme}
               aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gray-300 dark:border-gray-700 text-xs text-gray-700 dark:text-gray-200 bg-gray-50 dark:bg-white/5"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full border border-gray-300 dark:border-gray-700 text-xs font-medium text-gray-700 dark:text-gray-200 bg-gray-50 dark:bg-white/5"
             >
               {mounted && isDark ? (
                 <>
@@ -339,10 +368,11 @@ export default function Navbar() {
           <a
             href={personalDetails.resumeUrl}
             download
-            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-primary hover:bg-primary-hover text-white text-xs font-semibold shadow-md transition-all"
+            aria-label="Download Omkar Kallekar resume"
+            className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-primary hover:bg-primary-hover text-white text-xs font-semibold shadow-md transition-all"
           >
             <span>Download Resume</span>
-            <Download className="w-3.5 h-3.5" />
+            <Download className="w-3.5 h-3.5" aria-hidden="true" />
           </a>
         </div>
       </div>
